@@ -324,4 +324,3 @@ pub trait Convert<T = u32> {
 /// A token.
 pub unsafe trait Token {}
 
-pub use self::Tag as Sq;
