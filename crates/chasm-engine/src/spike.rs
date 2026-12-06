@@ -144,3 +144,20 @@ pub enum Order {
     Second,
     First,
 }
+
+/// A pack.
+pub struct Pack {
+    data: [u8; 4],
+}
+
+impl Pack {
+    /// Creates a pack.
+    pub fn new() -> Self {
+        Pack { data: [0; 4] }
+    }
+
+    /// Length of the pack.
+    pub fn len(&self) -> usize {
+        self.data.len()
+    }
+}
