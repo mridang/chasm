@@ -82,3 +82,15 @@ pub struct Tag {
     pub id: u32,
 }
 
+
+/// A handle.
+pub struct Handle {
+    id: u32,
+}
+
+impl Handle {
+    /// Creates a handle.
+    pub fn new() -> Self {
+        Handle { id: 0 }
+    }
+}
