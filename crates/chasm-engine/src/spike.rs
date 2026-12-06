@@ -234,6 +234,6 @@ pub unsafe fn answer() -> u32 {
 }
 
 /// Fetches a number.
-pub fn fetch() -> u32 {
+pub async fn fetch() -> u32 {
     7
 }
