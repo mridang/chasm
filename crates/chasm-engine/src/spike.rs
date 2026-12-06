@@ -116,5 +116,6 @@ pub struct Config {
 #[non_exhaustive]
 pub enum Phase {
     Start,
+    Middle,
     End,
 }
