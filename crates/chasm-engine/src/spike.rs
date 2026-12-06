@@ -221,3 +221,6 @@ where
 {
     (t.clone(), t)
 }
+
+/// A limit.
+pub static LIMIT: u32 = 3;
