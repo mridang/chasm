@@ -301,3 +301,8 @@ macro_rules! spike_twice {
         $e * 2
     };
 }
+
+/// Extra value.
+pub fn extra() -> u32 {
+    5
+}
