@@ -72,3 +72,5 @@ pub trait Describe {
         String::new()
     }
 }
+
+impl<T: std::fmt::Debug> Describe for T {}
