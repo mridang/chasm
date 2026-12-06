@@ -119,3 +119,10 @@ pub enum Phase {
     Middle,
     End,
 }
+
+/// A figure.
+#[derive(Debug)]
+pub enum Figure {
+    Dot,
+    Circle(f64),
+}
