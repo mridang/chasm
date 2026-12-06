@@ -26,3 +26,9 @@ pub trait Shape {
     /// Area of the shape.
     fn area(&self) -> f64;
 }
+
+/// A square.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Square {
+    pub side: f64,
+}
