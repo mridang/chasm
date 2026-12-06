@@ -86,11 +86,12 @@ pub struct Tag {
 /// A handle.
 pub struct Handle {
     id: u32,
+    link: std::rc::Rc<u8>,
 }
 
 impl Handle {
     /// Creates a handle.
     pub fn new() -> Self {
-        Handle { id: 0 }
+        Handle { id: 0, link: std::rc::Rc::new(0) }
     }
 }
