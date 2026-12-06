@@ -316,7 +316,7 @@ pub(crate) struct Gauge {
 }
 
 /// Converts to a value.
-pub trait Convert<T> {
+pub trait Convert<T = u32> {
     /// Converts the value.
     fn conv(&self) -> T;
 }
