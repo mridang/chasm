@@ -34,9 +34,7 @@ pub trait Shape {
 
 
     /// Distance around the shape.
-    fn perimeter(&self) -> f64 {
-        0.0
-    }
+    fn perimeter(&self) -> f64;
 
     /// Scaled area.
     fn scaled<F: Fn(f64) -> f64>(&self, f: F) -> f64
@@ -60,6 +58,9 @@ pub struct Square {
 
 impl Shape for Square {
     const NAME: &'static str = "square";
+    fn perimeter(&self) -> f64 {
+        4.0 * self.side
+    }
     fn area(&self) -> f64 {
         self.side * self.side
     }
