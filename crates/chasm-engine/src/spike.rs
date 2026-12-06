@@ -179,3 +179,20 @@ impl<T, U> Wrap<T, U> {
         &self.value
     }
 }
+
+/// A second wrapper.
+pub struct Wrap2<T> {
+    value: T,
+}
+
+impl<T> Wrap2<T> {
+    /// Creates a second wrapper.
+    pub fn new(value: T) -> Self {
+        Wrap2 { value }
+    }
+
+    /// The wrapped value.
+    pub fn get(&self) -> &T {
+        &self.value
+    }
+}
