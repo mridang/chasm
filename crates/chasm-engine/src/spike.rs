@@ -12,6 +12,6 @@ pub fn pong() -> u32 {
     2
 }
 
-fn internal() -> u32 {
+fn inner() -> u32 {
     3
 }
