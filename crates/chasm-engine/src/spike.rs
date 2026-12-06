@@ -103,3 +103,9 @@ pub struct Meters(pub f64, pub f64);
 /// Marker.
 #[derive(Debug)]
 pub struct Marker {}
+
+/// Config.
+#[derive(Debug)]
+pub struct Config {
+    pub name: String,
+}
