@@ -163,14 +163,15 @@ impl<const N: usize> Pack<N> {
 }
 
 /// A wrapper.
-pub struct Wrap<T> {
+pub struct Wrap<T, U> {
     value: T,
+    tag: std::marker::PhantomData<U>,
 }
 
-impl<T> Wrap<T> {
+impl<T, U> Wrap<T, U> {
     /// Creates a wrapper.
     pub fn new(value: T) -> Self {
-        Wrap { value }
+        Wrap { value, tag: std::marker::PhantomData }
     }
 
     /// The wrapped value.
