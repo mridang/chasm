@@ -250,7 +250,7 @@ impl Counter {
     }
 
     /// The count.
-    pub fn get(&mut self) -> u32 {
+    pub fn get(self) -> u32 {
         self.n as u32
     }
 }
