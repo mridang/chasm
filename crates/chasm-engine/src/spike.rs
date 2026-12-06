@@ -303,6 +303,7 @@ macro_rules! spike_twice {
 }
 
 /// Extra value.
+#[cfg(feature = "spike-extra")]
 pub fn extra() -> u32 {
     5
 }
