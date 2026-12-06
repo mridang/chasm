@@ -124,5 +124,7 @@ pub enum Phase {
 #[derive(Debug)]
 pub enum Figure {
     Dot,
-    Circle(f64),
+    Circle {
+        r: f64,
+    },
 }
