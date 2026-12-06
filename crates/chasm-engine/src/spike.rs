@@ -181,14 +181,15 @@ impl<T, U> Wrap<T, U> {
 }
 
 /// A second wrapper.
-pub struct Wrap2<T> {
+pub struct Wrap2<T, U = ()> {
     value: T,
+    tag: std::marker::PhantomData<U>,
 }
 
 impl<T> Wrap2<T> {
     /// Creates a second wrapper.
     pub fn new(value: T) -> Self {
-        Wrap2 { value }
+        Wrap2 { value, tag: std::marker::PhantomData }
     }
 
     /// The wrapped value.
