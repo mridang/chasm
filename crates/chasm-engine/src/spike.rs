@@ -25,6 +25,14 @@ fn crate_only() -> u32 {
 pub trait Shape {
     /// Area of the shape.
     fn area(&self) -> f64;
+
+    /// Scaled area.
+    fn scaled<F: Fn(f64) -> f64>(&self, f: F) -> f64
+    where
+        Self: Sized,
+    {
+        f(self.area())
+    }
 }
 
 /// A square.
