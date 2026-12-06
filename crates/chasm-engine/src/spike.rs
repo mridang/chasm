@@ -311,6 +311,6 @@ pub fn extra() -> u32 {
 
 /// A gauge.
 #[derive(Debug)]
-pub struct Gauge {
+pub(crate) struct Gauge {
     pub v: u32,
 }
