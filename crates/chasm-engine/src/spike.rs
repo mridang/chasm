@@ -110,3 +110,11 @@ pub struct Marker {}
 pub struct Config {
     pub name: String,
 }
+
+/// Phase.
+#[derive(Debug)]
+#[non_exhaustive]
+pub enum Phase {
+    Start,
+    End,
+}
