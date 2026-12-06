@@ -133,6 +133,6 @@ pub enum Figure {
 #[repr(u8)]
 #[derive(Debug)]
 pub enum Level2 {
-    Low = 1,
     High = 2,
+    Low = 1,
 }
