@@ -197,3 +197,9 @@ impl<T> Wrap2<T> {
         &self.value
     }
 }
+
+/// A note.
+#[derive(Debug)]
+pub struct Note {
+    pub body: &'static str,
+}
