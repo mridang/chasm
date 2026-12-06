@@ -20,3 +20,9 @@ fn inner() -> u32 {
 fn crate_only() -> u32 {
     4
 }
+
+/// A closed shape.
+pub trait Shape {
+    /// Area of the shape.
+    fn area(&self) -> f64;
+}
