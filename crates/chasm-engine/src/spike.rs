@@ -77,7 +77,7 @@ pub trait Describe {
 impl<T: std::fmt::Debug> Describe for T {}
 
 /// A tag.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Tag {
     pub id: u32,
 }
