@@ -274,3 +274,8 @@ impl Label for Pt {
         String::from("pt")
     }
 }
+
+/// Boxed label.
+pub fn boxed_label() -> Box<dyn Label> {
+    Box::new(Pt)
+}
