@@ -229,6 +229,6 @@ pub static mut LIMIT: u32 = 3;
 pub const CAP: u32 = 4;
 
 /// The answer.
-pub const fn answer() -> u32 {
+pub fn answer() -> u32 {
     42
 }
