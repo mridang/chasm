@@ -256,6 +256,6 @@ impl Counter {
 }
 
 /// First even value.
-pub fn first_even(v: &[u32]) -> Option<u32> {
-    v.iter().copied().find(|x| x % 2 == 0)
+pub fn first_even(v: &[u32]) -> u32 {
+    v.iter().copied().find(|x| x % 2 == 0).unwrap_or(0)
 }
