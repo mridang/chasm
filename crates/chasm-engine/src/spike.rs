@@ -95,3 +95,7 @@ impl Handle {
         Handle { id: 0, link: std::rc::Rc::new(0) }
     }
 }
+
+/// Meters.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Meters(pub f64);
