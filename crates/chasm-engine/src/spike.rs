@@ -161,3 +161,20 @@ impl<const N: usize> Pack<N> {
         self.data.len()
     }
 }
+
+/// A wrapper.
+pub struct Wrap<T> {
+    value: T,
+}
+
+impl<T> Wrap<T> {
+    /// Creates a wrapper.
+    pub fn new(value: T) -> Self {
+        Wrap { value }
+    }
+
+    /// The wrapped value.
+    pub fn get(&self) -> &T {
+        &self.value
+    }
+}
