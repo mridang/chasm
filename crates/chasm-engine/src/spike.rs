@@ -99,3 +99,7 @@ impl Handle {
 /// Meters.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Meters(pub f64, pub f64);
+
+/// Marker.
+#[derive(Debug)]
+pub struct Marker;
