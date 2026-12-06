@@ -237,3 +237,20 @@ pub unsafe fn answer() -> u32 {
 pub async fn fetch() -> u32 {
     7
 }
+
+/// A counter.
+pub struct Counter {
+    n: u32,
+}
+
+impl Counter {
+    /// Creates a counter.
+    pub fn new() -> Self {
+        Counter { n: 0 }
+    }
+
+    /// The count.
+    pub fn get(&self) -> u32 {
+        self.n
+    }
+}
