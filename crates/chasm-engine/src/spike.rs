@@ -106,6 +106,7 @@ pub struct Marker {}
 
 /// Config.
 #[derive(Debug)]
+#[non_exhaustive]
 pub struct Config {
     pub name: String,
 }
