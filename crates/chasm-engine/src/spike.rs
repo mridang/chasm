@@ -259,3 +259,18 @@ impl Counter {
 pub fn first_even(v: &[u32]) -> u32 {
     v.iter().copied().find(|x| x % 2 == 0).unwrap_or(0)
 }
+
+/// A label.
+pub trait Label {
+    /// The label text.
+    fn label(&self) -> String;
+}
+
+/// A point.
+pub struct Pt;
+
+impl Label for Pt {
+    fn label(&self) -> String {
+        String::from("pt")
+    }
+}
