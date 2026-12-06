@@ -213,3 +213,11 @@ pub fn total<I: IntoIterator<Item = u32>>(items: I) -> u32 {
 pub fn nums() -> std::ops::Range<u64> {
     1u64..3
 }
+
+/// Duplicates a value.
+pub fn dup<T>(t: T) -> (T, T)
+where
+    T: Clone + std::fmt::Debug,
+{
+    (t.clone(), t)
+}
