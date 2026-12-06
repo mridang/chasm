@@ -128,3 +128,11 @@ pub enum Figure {
         r: f64,
     },
 }
+
+/// A level.
+#[repr(u8)]
+#[derive(Debug)]
+pub enum Level2 {
+    Low = 1,
+    High = 2,
+}
