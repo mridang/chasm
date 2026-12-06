@@ -62,7 +62,7 @@ pub struct Square {
 
 impl Shape for Square {
     const NAME: &'static str = "square";
-    type Unit = f64;
+    type Unit = f32;
     fn area(&self) -> f64 {
         self.side * self.side
     }
