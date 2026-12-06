@@ -17,6 +17,6 @@ fn inner() -> u32 {
 }
 
 /// Crate-only helper.
-pub(crate) fn crate_only() -> u32 {
+fn crate_only() -> u32 {
     4
 }
