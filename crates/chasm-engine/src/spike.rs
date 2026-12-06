@@ -227,3 +227,8 @@ pub static mut LIMIT: u32 = 3;
 
 /// A cap.
 pub const CAP: u32 = 4;
+
+/// The answer.
+pub fn answer() -> u32 {
+    42
+}
