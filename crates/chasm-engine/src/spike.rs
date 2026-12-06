@@ -308,3 +308,9 @@ macro_rules! spike_twice {
 pub fn extra() -> u32 {
     5
 }
+
+/// A gauge.
+#[derive(Debug)]
+pub struct Gauge {
+    pub v: u32,
+}
