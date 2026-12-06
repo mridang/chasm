@@ -146,7 +146,7 @@ pub enum Order {
 }
 
 /// A pack.
-pub struct Pack<const N: usize> {
+pub struct Pack<const N: usize = 4> {
     data: [u8; N],
 }
 
