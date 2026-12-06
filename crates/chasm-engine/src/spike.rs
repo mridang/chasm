@@ -64,3 +64,11 @@ impl Shape for Square {
         self.side * self.side
     }
 }
+
+/// Describes a value.
+pub trait Describe {
+    /// Text form.
+    fn describe(&self) -> String {
+        String::new()
+    }
+}
