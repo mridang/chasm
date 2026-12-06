@@ -32,6 +32,9 @@ pub trait Shape {
     /// Display name.
     const NAME: &'static str;
 
+    /// Unit type.
+    type Unit;
+
     /// Distance around the shape.
     fn perimeter(&self) -> f64 {
         0.0
@@ -59,6 +62,7 @@ pub struct Square {
 
 impl Shape for Square {
     const NAME: &'static str = "square";
+    type Unit = f64;
     fn area(&self) -> f64 {
         self.side * self.side
     }
