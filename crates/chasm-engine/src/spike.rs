@@ -136,3 +136,11 @@ pub enum Level2 {
     High = 2,
     Low = 1,
 }
+
+/// An order.
+#[repr(u8)]
+#[derive(Debug)]
+pub enum Order {
+    First,
+    Second,
+}
