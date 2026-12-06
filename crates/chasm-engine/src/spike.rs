@@ -322,4 +322,4 @@ pub trait Convert<T = u32> {
 }
 
 /// A token.
-pub trait Token {}
+pub unsafe trait Token {}
