@@ -26,6 +26,11 @@ pub trait Shape {
     /// Area of the shape.
     fn area(&self) -> f64;
 
+    /// Distance around the shape.
+    fn perimeter(&self) -> f64 {
+        0.0
+    }
+
     /// Scaled area.
     fn scaled<F: Fn(f64) -> f64>(&self, f: F) -> f64
     where
