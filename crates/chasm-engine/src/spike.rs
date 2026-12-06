@@ -240,7 +240,7 @@ pub async fn fetch() -> u32 {
 
 /// A counter.
 pub struct Counter {
-    n: u32,
+    n: u64,
 }
 
 impl Counter {
@@ -251,6 +251,6 @@ impl Counter {
 
     /// The count.
     pub fn get(&self) -> u32 {
-        self.n
+        self.n as u32
     }
 }
