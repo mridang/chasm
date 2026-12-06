@@ -26,6 +26,9 @@ pub trait Shape {
     /// Area of the shape.
     fn area(&self) -> f64;
 
+    /// Number of sides.
+    const SIDES: u32 = 4;
+
     /// Distance around the shape.
     fn perimeter(&self) -> f64 {
         0.0
