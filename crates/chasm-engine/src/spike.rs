@@ -279,3 +279,18 @@ impl Label for Pt {
 pub fn boxed_label() -> &'static dyn Label {
     &Pt
 }
+
+/// Parse failure.
+#[derive(Debug)]
+pub enum ParseFail {
+    Empty,
+    Bad,
+}
+
+/// Parses a number.
+pub fn parse_num(s: &str) -> Result<u32, ParseFail> {
+    if s.is_empty() {
+        return Err(ParseFail::Empty);
+    }
+    s.parse().map_err(|_| ParseFail::Bad)
+}
