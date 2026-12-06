@@ -210,6 +210,6 @@ pub fn total<I: IntoIterator<Item = u32>>(items: I) -> u32 {
 }
 
 /// Numbers.
-pub fn nums() -> impl Iterator<Item = u32> {
+pub fn nums() -> std::ops::Range<u32> {
     1u32..3
 }
