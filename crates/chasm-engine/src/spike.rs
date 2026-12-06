@@ -203,3 +203,8 @@ impl<T> Wrap2<T> {
 pub struct Note<'a> {
     pub body: &'a str,
 }
+
+/// Sums values.
+pub fn total(items: impl IntoIterator<Item = u32>) -> u32 {
+    items.into_iter().sum()
+}
