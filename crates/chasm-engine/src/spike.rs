@@ -288,9 +288,9 @@ pub enum ParseFail {
 }
 
 /// Parses a number.
-pub fn parse_num(s: &str) -> Result<u32, ParseFail> {
+pub fn parse_num(s: &str) -> Result<u32, String> {
     if s.is_empty() {
-        return Err(ParseFail::Empty);
+        return Err(String::new());
     }
-    s.parse().map_err(|_| ParseFail::Bad)
+    s.parse().map_err(|_| String::new())
 }
