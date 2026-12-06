@@ -141,6 +141,6 @@ pub enum Level2 {
 #[repr(u8)]
 #[derive(Debug)]
 pub enum Order {
-    First,
     Second,
+    First,
 }
