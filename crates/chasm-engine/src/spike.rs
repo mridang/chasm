@@ -15,3 +15,8 @@ pub fn pong() -> u32 {
 fn inner() -> u32 {
     3
 }
+
+/// Crate-only helper.
+pub(crate) fn crate_only() -> u32 {
+    4
+}
