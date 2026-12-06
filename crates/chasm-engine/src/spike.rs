@@ -232,3 +232,8 @@ pub const CAP: u32 = 4;
 pub unsafe fn answer() -> u32 {
     42
 }
+
+/// Fetches a number.
+pub fn fetch() -> u32 {
+    7
+}
