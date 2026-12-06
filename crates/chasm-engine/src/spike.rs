@@ -314,3 +314,9 @@ pub fn extra() -> u32 {
 pub(crate) struct Gauge {
     pub v: u32,
 }
+
+/// Converts to a value.
+pub trait Convert<T> {
+    /// Converts the value.
+    fn conv(&self) -> T;
+}
