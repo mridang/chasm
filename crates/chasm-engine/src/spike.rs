@@ -320,3 +320,6 @@ pub trait Convert<T = u32> {
     /// Converts the value.
     fn conv(&self) -> T;
 }
+
+/// A token.
+pub trait Token {}
