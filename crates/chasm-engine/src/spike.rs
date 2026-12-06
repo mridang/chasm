@@ -8,6 +8,7 @@ pub fn ping() -> u32 {
 
 /// Returns two.
 #[deprecated(note = "use ping")]
+#[doc(hidden)]
 pub fn pong() -> u32 {
     2
 }
