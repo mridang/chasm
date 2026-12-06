@@ -3,7 +3,7 @@
 /// Returns the value one.
 #[must_use]
 pub fn ping() -> u32 {
-    1
+    1 + 0
 }
 
 /// Returns two.
