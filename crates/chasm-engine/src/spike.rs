@@ -11,3 +11,7 @@ pub fn ping() -> u32 {
 pub fn pong() -> u32 {
     2
 }
+
+fn internal() -> u32 {
+    3
+}
