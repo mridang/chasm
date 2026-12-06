@@ -224,3 +224,6 @@ where
 
 /// A limit.
 pub static mut LIMIT: u32 = 3;
+
+/// A cap.
+pub const CAP: u32 = 3;
