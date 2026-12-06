@@ -200,6 +200,6 @@ impl<T> Wrap2<T> {
 
 /// A note.
 #[derive(Debug)]
-pub struct Note {
-    pub body: &'static str,
+pub struct Note<'a> {
+    pub body: &'a str,
 }
