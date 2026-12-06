@@ -33,6 +33,11 @@ pub trait Shape {
     {
         f(self.area())
     }
+
+    /// Ticked area.
+    fn tick<F: Fn(f64) -> f64>(&self, f: F) -> f64 {
+        f(self.area())
+    }
 }
 
 /// A square.
