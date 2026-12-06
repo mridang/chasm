@@ -216,9 +216,9 @@ pub fn nums() -> std::ops::Range<u64> {
 }
 
 /// Duplicates a value.
-pub fn dup<T>(t: T) -> (T, T)
+pub fn dup<X>(t: X) -> (X, X)
 where
-    T: Clone + Copy,
+    X: Clone + Copy,
 {
     (t.clone(), t)
 }
