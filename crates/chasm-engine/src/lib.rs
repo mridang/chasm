@@ -37,6 +37,7 @@ pub mod engine;
 pub mod loader;
 pub mod prefer;
 pub mod router;
+pub mod spike;
 pub mod security;
 pub mod validation;
 
