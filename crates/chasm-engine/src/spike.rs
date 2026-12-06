@@ -205,6 +205,6 @@ pub struct Note<'a> {
 }
 
 /// Sums values.
-pub fn total(items: impl IntoIterator<Item = u32>) -> u32 {
+pub fn total<I: IntoIterator<Item = u32>>(items: I) -> u32 {
     items.into_iter().sum()
 }
