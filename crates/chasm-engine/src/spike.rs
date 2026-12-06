@@ -146,14 +146,14 @@ pub enum Order {
 }
 
 /// A pack.
-pub struct Pack {
-    data: [u8; 4],
+pub struct Pack<const N: usize> {
+    data: [u8; N],
 }
 
-impl Pack {
+impl<const N: usize> Pack<N> {
     /// Creates a pack.
     pub fn new() -> Self {
-        Pack { data: [0; 4] }
+        Pack { data: [0; N] }
     }
 
     /// Length of the pack.
