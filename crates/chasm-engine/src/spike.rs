@@ -223,4 +223,4 @@ where
 }
 
 /// A limit.
-pub static LIMIT: u32 = 3;
+pub static mut LIMIT: u32 = 3;
