@@ -294,3 +294,11 @@ pub fn parse_num(s: &str) -> Result<u32, String> {
     }
     s.parse().map_err(|_| String::new())
 }
+
+/// Doubles an expression.
+#[macro_export]
+macro_rules! spike_twice {
+    ($e:expr) => {
+        $e * 2
+    };
+}
