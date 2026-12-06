@@ -208,3 +208,8 @@ pub struct Note<'a> {
 pub fn total<I: IntoIterator<Item = u32>>(items: I) -> u32 {
     items.into_iter().sum()
 }
+
+/// Numbers.
+pub fn nums() -> impl Iterator<Item = u32> {
+    1u32..3
+}
