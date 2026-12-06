@@ -276,6 +276,6 @@ impl Label for Pt {
 }
 
 /// Boxed label.
-pub fn boxed_label() -> Box<dyn Label> {
+pub fn boxed_label() -> Box<dyn Label + Send> {
     Box::new(Pt)
 }
