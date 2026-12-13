@@ -328,8 +328,5 @@ fn is_terminal_friendly(schema: &Value) -> bool {
             return true;
         }
     }
-    if schema.get("const").is_some() || schema.get("enum").is_some() {
-        return true;
-    }
-    false
+    schema.get("const").is_some() || schema.get("enum").is_some()
 }
