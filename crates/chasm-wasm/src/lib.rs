@@ -152,61 +152,6 @@ impl Chasm {
         self.run(method, path, prefer, accept, cfg)
     }
 
-    /// Generates a mock response with caller-supplied [`MockConfig`] overrides
-    /// parsed from `options_json`.
-    ///
-    /// `options_json` must be a JSON object literal. Recognised keys map to
-    /// [`MockConfig`] fields and are all optional:
-    ///
-    /// - `seed` (`u64`) — deterministic seed for dynamic generation.
-    /// - `forceCode` (`u16`) — force a specific response status code.
-    /// - `exampleKey` (`string`) — pick a named example from the response.
-    /// - `ignoreExamples` (`bool`) — skip the example pipeline.
-    /// - `errors` (`bool`) — enforce request validation and return `422` on
-    ///   failure rather than letting the response generate.
-    /// - `fillProperties` (`bool`) — `json-schema-faker` fill-properties knob.
-    ///
-    /// Unknown keys are ignored. The success result is a plain JS object
-    /// matching the `MockResponse` TypeScript interface and the error envelope
-    /// matches `MockErrorEnvelope`; both shapes are identical to
-    /// [`Chasm::handle`].
-    #[wasm_bindgen(unchecked_return_type = "MockResponse")]
-    pub fn handle_with_options(
-        &self,
-        method: &str,
-        path: &str,
-        prefer: &str,
-        accept: &str,
-        options_json: &str,
-    ) -> Result<JsValue, JsValue> {
-        let opts: serde_json::Value =
-            serde_json::from_str(options_json).map_err(|e| JsValue::from_str(&e.to_string()))?;
-        let mut cfg = {
-            let mut __c = MockConfig::default();
-            __c.dynamic = self.dynamic;
-            __c
-        };
-        if let Some(v) = opts.get("seed").and_then(|v| v.as_u64()) {
-            cfg.seed = Some(v);
-        }
-        if let Some(v) = opts.get("forceCode").and_then(|v| v.as_u64()) {
-            cfg.force_code = Some(v as u16);
-        }
-        if let Some(v) = opts.get("exampleKey").and_then(|v| v.as_str()) {
-            cfg.example_key = Some(v.to_string());
-        }
-        if let Some(v) = opts.get("ignoreExamples").and_then(|v| v.as_bool()) {
-            cfg.ignore_examples = v;
-        }
-        if let Some(v) = opts.get("errors").and_then(|v| v.as_bool()) {
-            cfg.errors = v;
-        }
-        if let Some(v) = opts.get("fillProperties").and_then(|v| v.as_bool()) {
-            cfg.fill_properties = Some(v);
-        }
-        self.run(method, path, prefer, accept, cfg)
-    }
-
     /// Shared core that builds the [`MockRequest`], invokes the engine, and
     /// converts the result into the JS-facing plain-object success value or
     /// structured error envelope.
