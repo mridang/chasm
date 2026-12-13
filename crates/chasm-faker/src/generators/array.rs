@@ -219,13 +219,9 @@ pub fn generate(
                 .and_then(|v| if v.is_array() { v.as_array() } else { None })
         });
 
-    let items_schema: Option<&Value> = schema.get("items").and_then(|v| {
-        if v.is_object() || v.as_bool().is_some() {
-            Some(v)
-        } else {
-            None
-        }
-    });
+    let items_schema: Option<&Value> = schema
+        .get("items")
+        .filter(|v| v.is_object() || v.as_bool().is_some());
 
     let additional_items: Option<&Value> = schema.get("additionalItems");
 
