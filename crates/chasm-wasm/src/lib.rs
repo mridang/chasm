@@ -34,7 +34,7 @@ const TYPE_UNAUTHORIZED: &str = "https://chasm.dev/errors#UNAUTHORIZED";
 
 /// Problem document `type` URI for the `NOT_FOUND` class — matches the
 /// server-side wire contract in `chasm-server/src/main.rs`.
-const TYPE_NOT_FOUND: &str = "https://chasm.dev/errors#NOT_FOUND";
+const TYPE_NOT_FOUND: &str = "https://chasm.dev/errors#RESOURCE_NOT_FOUND";
 
 /// Problem document `type` URI for the `NOT_ACCEPTABLE` class — matches the
 /// server-side wire contract in `chasm-server/src/main.rs`.
@@ -60,7 +60,7 @@ fn new_wasm_instance_urn() -> String {
 #[wasm_bindgen(typescript_custom_section)]
 const TS_INTERFACES: &'static str = r#"
 export interface MockResponse {
-    status: number;
+    status: string;
     contentType: string;
     body: unknown;
 }
@@ -111,7 +111,7 @@ impl Chasm {
     /// Returns a `JsValue` error string if pre-classification or parsing
     /// fails.
     #[wasm_bindgen(constructor)]
-    pub fn new(spec: &str, dynamic: bool) -> Result<Chasm, JsValue> {
+    pub fn new(spec: &str, dynamic: Option<bool>) -> Result<Chasm, JsValue> {
         let trimmed = spec.trim_start();
         if !trimmed.starts_with('{')
             && !trimmed.starts_with("openapi")
@@ -123,7 +123,7 @@ impl Chasm {
             ));
         }
         let spec = load_spec(spec).map_err(|e| JsValue::from_str(&e.to_string()))?;
-        Ok(Chasm { spec, dynamic })
+        Ok(Chasm { spec, dynamic: dynamic.unwrap_or(false) })
     }
 
     /// Generates a mock response for the given request parameters using default
@@ -143,68 +143,14 @@ impl Chasm {
         path: &str,
         prefer: &str,
         accept: &str,
-    ) -> Result<JsValue, JsValue> {
+    ) -> Result<JsValue, String> {
         let cfg = {
             let mut __c = MockConfig::default();
             __c.dynamic = self.dynamic;
             __c
         };
         self.run(method, path, prefer, accept, cfg)
-    }
-
-    /// Generates a mock response with caller-supplied [`MockConfig`] overrides
-    /// parsed from `options_json`.
-    ///
-    /// `options_json` must be a JSON object literal. Recognised keys map to
-    /// [`MockConfig`] fields and are all optional:
-    ///
-    /// - `seed` (`u64`) — deterministic seed for dynamic generation.
-    /// - `forceCode` (`u16`) — force a specific response status code.
-    /// - `exampleKey` (`string`) — pick a named example from the response.
-    /// - `ignoreExamples` (`bool`) — skip the example pipeline.
-    /// - `errors` (`bool`) — enforce request validation and return `422` on
-    ///   failure rather than letting the response generate.
-    /// - `fillProperties` (`bool`) — `json-schema-faker` fill-properties knob.
-    ///
-    /// Unknown keys are ignored. The success result is a plain JS object
-    /// matching the `MockResponse` TypeScript interface and the error envelope
-    /// matches `MockErrorEnvelope`; both shapes are identical to
-    /// [`Chasm::handle`].
-    #[wasm_bindgen(unchecked_return_type = "MockResponse")]
-    pub fn handle_with_options(
-        &self,
-        method: &str,
-        path: &str,
-        prefer: &str,
-        accept: &str,
-        options_json: &str,
-    ) -> Result<JsValue, JsValue> {
-        let opts: serde_json::Value =
-            serde_json::from_str(options_json).map_err(|e| JsValue::from_str(&e.to_string()))?;
-        let mut cfg = {
-            let mut __c = MockConfig::default();
-            __c.dynamic = self.dynamic;
-            __c
-        };
-        if let Some(v) = opts.get("seed").and_then(|v| v.as_u64()) {
-            cfg.seed = Some(v);
-        }
-        if let Some(v) = opts.get("forceCode").and_then(|v| v.as_u64()) {
-            cfg.force_code = Some(v as u16);
-        }
-        if let Some(v) = opts.get("exampleKey").and_then(|v| v.as_str()) {
-            cfg.example_key = Some(v.to_string());
-        }
-        if let Some(v) = opts.get("ignoreExamples").and_then(|v| v.as_bool()) {
-            cfg.ignore_examples = v;
-        }
-        if let Some(v) = opts.get("errors").and_then(|v| v.as_bool()) {
-            cfg.errors = v;
-        }
-        if let Some(v) = opts.get("fillProperties").and_then(|v| v.as_bool()) {
-            cfg.fill_properties = Some(v);
-        }
-        self.run(method, path, prefer, accept, cfg)
+            .map_err(|e| e.as_string().unwrap_or_default())
     }
 
     /// Shared core that builds the [`MockRequest`], invokes the engine, and
