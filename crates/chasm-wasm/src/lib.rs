@@ -60,8 +60,8 @@ fn new_wasm_instance_urn() -> String {
 #[wasm_bindgen(typescript_custom_section)]
 const TS_INTERFACES: &'static str = r#"
 export interface MockResponse {
-    status: number;
-    contentType: string;
+    status: string;
+    mediaType: string;
     body: unknown;
 }
 export interface MockErrorEnvelope {
@@ -75,7 +75,6 @@ export interface MockErrorEnvelope {
     wwwAuthenticate?: string;
     contentType?: string;
     exampleKey?: string;
-    code?: number;
     method?: string;
     path?: string;
     acceptable?: string[];
@@ -111,7 +110,7 @@ impl Chasm {
     /// Returns a `JsValue` error string if pre-classification or parsing
     /// fails.
     #[wasm_bindgen(constructor)]
-    pub fn new(spec: &str, dynamic: bool) -> Result<Chasm, JsValue> {
+    pub fn new(spec: &str, dynamic: u32) -> Result<Chasm, JsValue> {
         let trimmed = spec.trim_start();
         if !trimmed.starts_with('{')
             && !trimmed.starts_with("openapi")
@@ -123,7 +122,7 @@ impl Chasm {
             ));
         }
         let spec = load_spec(spec).map_err(|e| JsValue::from_str(&e.to_string()))?;
-        Ok(Chasm { spec, dynamic })
+        Ok(Chasm { spec, dynamic: dynamic != 0 })
     }
 
     /// Generates a mock response for the given request parameters using default
@@ -142,14 +141,13 @@ impl Chasm {
         method: &str,
         path: &str,
         prefer: &str,
-        accept: &str,
     ) -> Result<JsValue, JsValue> {
         let cfg = {
             let mut __c = MockConfig::default();
             __c.dynamic = self.dynamic;
             __c
         };
-        self.run(method, path, prefer, accept, cfg)
+        self.run(method, path, prefer, "", cfg)
     }
 
     /// Generates a mock response with caller-supplied [`MockConfig`] overrides
@@ -171,7 +169,7 @@ impl Chasm {
     /// matches `MockErrorEnvelope`; both shapes are identical to
     /// [`Chasm::handle`].
     #[wasm_bindgen(unchecked_return_type = "MockResponse")]
-    pub fn handle_with_options(
+    pub fn handle_with_config(
         &self,
         method: &str,
         path: &str,
@@ -189,7 +187,7 @@ impl Chasm {
         if let Some(v) = opts.get("seed").and_then(|v| v.as_u64()) {
             cfg.seed = Some(v);
         }
-        if let Some(v) = opts.get("forceCode").and_then(|v| v.as_u64()) {
+        if let Some(v) = opts.get("force_code").and_then(|v| v.as_u64()) {
             cfg.force_code = Some(v as u16);
         }
         if let Some(v) = opts.get("exampleKey").and_then(|v| v.as_str()) {
@@ -283,7 +281,7 @@ fn mock_error_to_payload(err: &MockError) -> serde_json::Value {
     let instance = new_wasm_instance_urn();
     match err {
         MockError::NoRoute { .. } => json!({
-            "status": 404,
+            "status": 410,
             "type": TYPE_NO_PATH_MATCHED,
             "detail": err.to_string(),
             "instance": instance,
