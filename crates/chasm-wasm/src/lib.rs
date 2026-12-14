@@ -75,6 +75,7 @@ export interface MockErrorEnvelope {
     wwwAuthenticate?: string;
     contentType?: string;
     exampleKey?: string;
+    hint?: string;
     code?: number;
     method?: string;
     path?: string;
@@ -88,7 +89,7 @@ export interface MockErrorEnvelope {
 }
 "#;
 
-/// WASM-exposed mock server backed by a pre-loaded OAS3 specification.
+/// A WASM-exposed mock server backed by a pre-loaded OAS3 specification.
 #[wasm_bindgen]
 #[derive(Debug)]
 pub struct Chasm {
@@ -205,6 +206,11 @@ impl Chasm {
             cfg.fill_properties = Some(v);
         }
         self.run(method, path, prefer, accept, cfg)
+    }
+
+    /// Returns the crate version.
+    pub fn version() -> String {
+        env!("CARGO_PKG_VERSION").to_string()
     }
 
     /// Shared core that builds the [`MockRequest`], invokes the engine, and
