@@ -29,7 +29,9 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Install wasm-bindgen
-        run: cargo install wasm-bindgen-cli --version 0.2.121 --locked
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.121
 
       - name: Generate Docs
         run: make docs
