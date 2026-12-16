@@ -26,8 +26,10 @@ jobs:
       - name: Setup Rust
         uses: actions-rust-lang/setup-rust-toolchain@v2
 
-      - name: Install Dependencies
-        run: cargo install cargo-nextest --locked
+      - name: Install cargo-nextest
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
 
       - name: Run Tests
         run: cargo nextest run --workspace --exclude chasm-wasm --locked --profile ci
