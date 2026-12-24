@@ -36,7 +36,7 @@ jobs:
 
       - name: Generate coverage report
         if: always()
-        uses: mridang/action-test-reporter@spike/annotations-bundle
+        uses: mridang/action-test-reporter@v3
         with:
           results-path: 'target/nextest/ci/junit.xml'
 
